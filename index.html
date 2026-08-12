@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <!-- Main Game Area -->
+    <main class="game-area">
+        <div id="status-panel" class="status-panel">Turn: White</div>
+        <div id="chess-board" class="chess-board"></div>
+        <button id="reset-btn" class="btn">Restart Game</button>
+    </main>
+
+    <!-- Sidebar Information -->
+    <aside class="sidebar">
+        <div class="captured-container">
+            <h3>Captured Pieces</h3>
+            <div class="captured-section">
+                <h4>White Captured:</h4>
+                <div id="captured-white" class="captured-pieces"></div>
+            </div>
+            <div class="captured-section">
+                <h4>Black Captured:</h4>
+                <div id="captured-black" class="captured-pieces"></div>
+            </div>
+        </div>
+
+        <div class="history-container">
+            <h3>Move History</h3>
+            <ol id="move-history" class="move-history-list"></ol>
+        </div>
+    </aside>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

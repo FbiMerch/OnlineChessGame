@@ -1,0 +1,120 @@
+:root {
+    --light-square: #f0d9b5;
+    --dark-square: #b58863;
+    --highlight: rgba(105, 146, 62, 0.7);
+    --selected: rgba(246, 226, 0, 0.6);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    gap: 20px;
+    background-color: #34495e;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-panel {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    border: 3px solid #1a252f;
+}
+
+.square {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.square.light { background-color: var(--light-square); }
+.square.dark { background-color: var(--dark-square); }
+.square.selected { background-color: var(--selected); }
+.square.possible-move {
+    position: relative;
+}
+.square.possible-move::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background-color: var(--highlight);
+    border-radius: 50%;
+}
+
+.piece {
+    cursor: grab;
+}
+
+.sidebar {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.captured-container, .history-container {
+    background-color: #2c3e50;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.captured-pieces {
+    min-height: 30px;
+    font-size: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.move-history-list {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-left: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #c0392b;
+}
